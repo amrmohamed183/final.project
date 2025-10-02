@@ -1,0 +1,96 @@
+body { background: #f4f6f8; }
+.invoice-wrap { max-width: 900px; margin: 40px auto; padding: 10px; }
+.invoice-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(18, 38, 63, 0.08);
+  overflow: hidden;
+  padding: 22px;
+}
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+}
+.invoice-header h1 { margin: 0; font-size: 20px; color:#222; }
+.invoice-meta { text-align: right; color:#555; }
+.invoice-body { padding-top: 6px; }
+
+.customer-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.cust-name { font-weight: 600; }
+.cust-phone { color:#666; font-size: 14px; margin-top: 4px; }
+
+.actions-print .btn {
+  margin-left: 8px;
+}
+
+.btn {
+  background: #28a745;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+.btn-ghost {
+  background: transparent;
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+.invoice-table thead th {
+  text-align: left;
+  color: #666;
+  font-size: 13px;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+}
+.invoice-table tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px dashed #f0f0f0;
+  color: #333;
+}
+.text-right { text-align: right; }
+
+.invoice-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  align-items: center;
+}
+.summary-right { width: 260px; }
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  color:#444;
+}
+.summary-row.total {
+  font-weight: 700;
+  font-size: 18px;
+  border-top: 1px solid #eee;
+  padding-top: 10px;
+  margin-top: 6px;
+}
+.invoice-footer { margin-top: 22px; border-top: 1px solid #f2f2f2; padding-top: 10px; }
+.muted { color: #777; font-size: 13px; }
+@media print {
+  .btn, .btn-ghost { display: none; }
+  body { background: white; }
+  .invoice-card { box-shadow: none; border-radius: 0; }
+}

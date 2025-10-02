@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Update Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/update_order.css' %}">
+
+<div class="update-form" style="max-width:600px; margin:40px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; margin-bottom:20px;">Update Order #{{ order.id }}</h2>
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for it in items %}
+        <div class="item-row" style="margin-bottom:15px; display:flex; align-items:center; justify-content:space-between;">
+            <label>
+                <input type="checkbox" name="items" value="{{ it.id }}"
+                       {% for sel in selected_items %}
+                           {% if sel.item.id == it.id %}checked{% endif %}
+                       {% endfor %}>
+                {{ it.name }} - ${{ it.price }}
+            </label>
+            <input type="number" name="quantity_{{ it.id }}"
+                   value="{% for sel in selected_items %}{% if sel.item.id == it.id %}{{ sel.quantity }}{% endif %}{% endfor %}"
+                   min="1"
+                   style="width:70px; padding:5px;">
+        </div>
+        {% endfor %}
+
+        <div class="form-actions" style="margin-top:25px; text-align:center;">
+            <button type="submit" 
+                    style="background:#28a745; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer; margin-right:10px;">
+                💾 Save Changes
+            </button>
+
+            <a href="{% url 'all_orders' %}" 
+               style="background:#6c757d; color:white; padding:10px 20px; border-radius:5px; text-decoration:none;">
+                ❌ Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

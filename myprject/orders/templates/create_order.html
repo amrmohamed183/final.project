@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Create New Order{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/orders.css' %}">
+
+<!-- jQuery لازم يتحط قبل Select2 -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- مكتبة Select2 -->
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
+<div class="order-container">
+    <h2>Create New Order</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <!-- Customer Selection -->
+        <div class="form-group">
+            <label for="customer">Select Customer:</label>
+            <select name="customer" id="customer-select" style="width:100%;" required>
+                <option value="" disabled selected>-- Choose a customer --</option>
+                {% for cust in customers %}
+                    <option value="{{ cust.id }}">{{ cust.name }} - {{ cust.phone }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Items Selection -->
+        <div class="form-group">
+            <label>Select Items:</label>
+            <div class="items-list">
+                {% for it in items %}
+                <div class="item-row">
+                    <input type="checkbox" name="items" value="{{ it.id }}">
+                    <span class="item-name">{{ it.name }} - ${{ it.price }}</span>
+                    <input type="number" name="quantity_{{ it.id }}" min="1" value="1" class="quantity-input">
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">Create Order</button>
+        </div>
+    </form>
+</div>
+
+<script>
+  $(document).ready(function() {
+      $('#customer-select').select2({
+          placeholder: "Search customer...",
+          allowClear: true
+      });
+  });
+</script>
+{% endblock %}

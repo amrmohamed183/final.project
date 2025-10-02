@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Invoice - Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/order_detail.css' %}">
+
+<div class="invoice-wrap">
+  <div class="invoice-card">
+    <div class="invoice-header">
+      <div>
+        <h1>Restaurant Name</h1>
+        <p class="muted">Your address or tagline here</p>
+      </div>
+      <div class="invoice-meta">
+        <h3>Invoice</h3>
+        <div>Order #: <strong>{{ order.id }}</strong></div>
+        <div>Date: <strong>{{ order.created_at }}</strong></div>
+      </div>
+    </div>
+
+    <div class="invoice-body">
+      <div class="customer-block">
+        <div>
+          <h4>Customer</h4>
+          <div class="cust-name">{{ order.custumer_name }}</div>
+          <div class="cust-phone">{{ order.phone }}</div>
+        </div>
+        <div class="actions-print">
+          <button id="printBtn" class="btn">🖨 Print</button>
+          
+        </div>
+      </div>
+
+      <table class="invoice-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Item</th>
+            <th class="text-right">Unit</th>
+            <th class="text-right">Qty</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for line in lines %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ line.name }}</td>
+            <td class="text-right">{{ line.price|floatformat:2 }}</td>
+            <td class="text-right">{{ line.qty }}</td>
+            <td class="text-right">{{ line.line_total|floatformat:2 }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" style="text-align:center; color:#777;">No items in this order.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="invoice-summary">
+        <div class="summary-left">
+
+        </div>
+        <div class="summary-right">
+          <div class="summary-row"><span>Subtotal</span><span>{{ subtotal|floatformat:2 }}</span></div>
+          <div class="summary-row"><span>Tax</span><span>{{ tax|floatformat:2 }}</span></div>
+          <div class="summary-row total"><span>Total</span><span>{{ total|floatformat:2 }}</span></div>
+        </div>
+      </div>
+      <div style="margin-top:25px; text-align:center;">
+  <a href="{% url 'all_orders' %}" 
+     style="display:inline-block;
+            background:#28a745;
+            color:white;
+            padding:10px 20px;
+            border-radius:6px;
+            text-decoration:none;
+            font-weight:bold;
+            transition:0.3s;">
+    ✅ OK
+  </a>
+</div>
+
+      <div class="invoice-footer">
+        <p class="muted">Thank you for your order! Call us on +2010xxxxxxx for support.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('printBtn').addEventListener('click', function(){
+  window.print();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Edit Customer{% endblock %}
+{%  block content%}
+
+<link rel="stylesheet" href="{% static 'css/create_c.css' %}">
+
+<div class="form-container">
+    <h2>Add Customer</h2>
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Enter customer name" required value="{{customerr.name}}">
+
+        <label>Phone:</label>
+        <input type="text" name="phone" placeholder="Enter phone number" value="{{customerr.phone}}">
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Enter email address"  value="{{customerr.email}}">
+
+        <button type="submit">Save Customer</button>
+    </form>
+</div>
+
+
+{%endblock %}

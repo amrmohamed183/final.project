@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+
+<div class="home-container">
+    <h1>🍴 Welcome to Restaurant Management System</h1>
+    <p class="subtitle">Manage your menu, customers, and orders easily</p>
+
+    <div class="cards-container">
+        <a href="{% url 'item_list' %}" class="home-card menu">
+            <h2>📋 Menu</h2>
+            <p>View and manage all food items.</p>
+        </a>
+        <a href="{% url 'all_cc' %}" class="home-card customers">
+            <h2>👥 Customers</h2>
+            <p>See customer list and manage profiles.</p>
+        </a>
+        <a href="{% url 'all_orders' %}" class="home-card orders">
+            <h2>🧾 Orders</h2>
+            <p>Track, update, and manage orders.</p>
+        </a>
+    </div>
+</div>
+{% endblock %}
